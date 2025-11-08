@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="mode-switcher">
+            <button class="mode-btn active" data-mode="pomodoro">Pomodoro</button>
+            <button class="mode-btn" data-mode="stopwatch">Stopwatch</button>
+        </div>
+
+        <div class="timer-container">
+            <div class="timer-view" id="pomodoro-view">
+                <div class="timer">
+                    <svg class="progress-ring" width="300" height="300" viewBox="0 0 300 300">
+                        <circle class="progress-ring__track" stroke-width="10" fill="transparent" r="140" cx="150" cy="150"/>
+                        <circle class="progress-ring__bar" stroke-width="10" fill="transparent" r="140" cx="150" cy="150"/>
+                    </svg>
+                    <div class="time-display" id="pomodoro-display">25:00</div>
+                </div>
+            </div>
+            
+            <div class="timer-view" id="stopwatch-view" style="display: none;">
+                 <div class="timer">
+                    <div class="time-display" id="stopwatch-display">00:00:00.00</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" id="start" aria-label="Start Timer">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            </button>
+            <button class="control-btn" id="pause" aria-label="Pause Timer" style="display: none;">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+            </button>
+            <button class="control-btn" id="reset" aria-label="Reset Timer">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+            </button>
+        </div>
+
+        <div class="alert-container">
+            <div class="alert">Pomodoro session complete!</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

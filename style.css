@@ -1,0 +1,193 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;600&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #F5F5F5;
+    color: #1F1F1F;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.timer-container {
+    position: relative;
+    height: 330px; /* Fixed height to prevent layout shift */
+}
+
+.mode-switcher {
+    display: inline-flex;
+    background-color: #EFEFEF;
+    border-radius: 8px;
+    padding: 4px;
+    margin-bottom: 30px;
+}
+
+.mode-btn {
+    font-family: 'Space Grotesk', sans-serif;
+    background: transparent;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #888888;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.mode-btn.active {
+    background-color: #FFFFFF;
+    color: #1F1F1F;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.timer {
+    margin-bottom: 30px;
+    position: relative;
+    height: 300px; /* Set a fixed height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.time-display {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(4rem, 20vw, 6rem);
+    font-weight: 500;
+    line-height: 1;
+    animation: tick-animation 1s infinite alternate ease-in-out;
+    animation-play-state: paused;
+    z-index: 10;
+}
+
+#stopwatch-display {
+    font-size: clamp(3rem, 15vw, 4.5rem); /* Smaller font for stopwatch */
+}
+
+.progress-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotate(-90deg);
+}
+
+/* .progress-ring__track {
+    stroke: #EFEFEF;
+}
+
+.progress-ring__bar {
+    stroke: #1F1F1F;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s linear;
+} */
+
+.timer-view {
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.timer-view.fade-out {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.timer-view.fade-in {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@keyframes tick-animation {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.95;
+    }
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.control-btn {
+    background-color: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    width: 60px;
+    height: 50px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.control-btn .icon {
+    color: #1F1F1F;
+    width: 24px;
+    height: 24px;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.alert-container {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: bottom 0.5s ease-in-out;
+    z-index: 100;
+}
+
+.alert {
+    background-color: #1F1F1F;
+    color: #FFFFFF;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.alert-container.show {
+    bottom: 30px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px;
+        height: 100vh;
+        border-radius: 0;
+    }
+    .time-display {
+        font-size: 4rem;
+    }
+    .control-btn {
+        width: 55px;
+        height: 45px;
+    }
+}
